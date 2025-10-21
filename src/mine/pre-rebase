@@ -1,0 +1,5 @@
+#! /bin/sh
+
+echo "请不要使用rebase。"
+echo "如果需要从main上更新成果，请在本分支下运行 git merge main，然后自行处理冲突，完成合并。"
+exit 1
