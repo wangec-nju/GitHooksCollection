@@ -1,16 +1,19 @@
 #!/bin/bash
 
 source src/mine/config
+source src/mine/log
 # source .git/hooks/.config
 
 while read local_ref local_sha remote_ref remote_sha; do
+    local_branch=$(echo "$local_ref" | sed 's/refs\/heads\///')
+    echo ${local_branch}
     target_branch=$(echo "$remote_ref" | sed 's/refs\/heads\///')
     for pattern in "${protected_branches[@]}"; do
         if [[ "$target_branch" == $pattern ]] || 
            [[ "$pattern" == *"*"* && "$target_branch" == ${pattern/\*/}* ]]; then
-            echo "为保证代码质量，请不要直接push到'$target_branch'。"
-            echo "请按照文档创建特定分支进行开发，然后把此分支推送到Github，再创建 Pull Request 请求合并到main分支。"
-            exit 1
+            error "禁止直接向\"${patten}\"分支推送代码。"
+            tips "请按照协作文档向Github推送工作分支后发起Pull Request。"
+            info "代码没有被推送。"
         fi
     done
 done

@@ -1,0 +1,5 @@
+#!/bin/bash
+
+protected_remote_branches=("main")
+
+allowed_local_branches=("feature/*" "fix/*" "docs/*")

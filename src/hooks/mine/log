@@ -1,0 +1,17 @@
+#!/bin/bash
+
+tips() {
+    echo "[NOVA TIPS] "$1
+}
+
+info() {
+    echo "[NOVA INFO] "$1
+}
+
+warn() {
+    echo "[NOVA WARN] "$1
+}
+
+error() {
+    echo "[NOVA ERROR] "$1
+}
